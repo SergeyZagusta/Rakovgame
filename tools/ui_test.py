@@ -39,7 +39,7 @@ def main():
             s = page.evaluate(STATE)
             if any(v < 0 for v in s['tiles']) or s['pips'] > 10:
                 problems.append(('инвариант', s))
-            if 'Сыграть снова' in ''.join(t for t, _ in s['btn']):
+            if 'Згуляць зноў' in ''.join(t for t, _ in s['btn']):
                 games += 1
                 outcomes[s['h3'].split(':')[0]] += 1
                 page.click('#card button')

@@ -1,22 +1,22 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="be">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Раковская тропа</title>
-<meta name="description" content="Соло-игра в браузере: 1920-е, раковские контрабандисты несут товар через советскую границу в Менск. Гексовая карта, кубики, боссы и колода ночи.">
+<title>Трапа перамытніка</title>
+<meta name="description" content="Сола-гульня ў браўзеры: 1920-я, ракаўскія перамытнікі нясуць тавар праз мяжу ў Менск. Гексавая мапа, кубікі, босы і калода ночы.">
 <meta name="theme-color" content="#101814">
-<meta property="og:title" content="Раковская тропа">
-<meta property="og:description" content="Соло-игра про раковских контрабандистов 1920-х: из Ракова через кордон в Менск.">
+<meta property="og:title" content="Трапа перамытніка">
+<meta property="og:description" content="Сола-гульня пра ракаўскіх перамытнікаў 1920-х: з Ракава праз мяжу ў Менск.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 29 9.5v13L16 30 3 22.5v-13Z' fill='%23101814' stroke='%23d4423a' stroke-width='2.5'/%3E%3Cpath d='M16 9v14M11 13h10' stroke='%23e2d6b8' stroke-width='2.5'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Ruslan+Display&family=Oswald:wght@500;600&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: ночной, напряжённый, с усмешкой — байка из раковской корчмы
-   IDEA: самодельная карта контрабандиста, нарисованная на обороте накладной
-   PICTURE: гексовая карта от Ракова через кордон до Менска, фишка и след пути
-   COLOUR and TYPE: ночной лес #101814, бумага карты, красный пограничного столба; Ruslan Display + Oswald + PT Sans
-   LAYOUT: горизонтальная карта сверху, справа заголовок и ресурсы; внизу правила, событие, журнал; всё в 800px */
+/* VOICE: начны, напружаны, з усмешкай — байка з ракаўскай карчмы
+   IDEA: самаробная мапа кантрабандыста, намаляваная на адвароце накладной
+   PICTURE: гексавая мапа ад Ракава праз мяжу да Менска, фішка і след шляху
+   COLOUR and TYPE: начны лес #101814, папера мапы, чырвоны памежнага слупа; Ruslan Display + Oswald + PT Sans
+   LAYOUT: мапа зверху, унізе сілы і тавар, падзея, укладкі; усё ў 800px */
 :root{color-scheme:dark;--bg:#101814;--pan:#18231e;--pan2:#1f2c26;--line:#2d3d35;--ink:#ece7da;--mut:#a3b0a8;--red:#d4423a;--paper:#e2d6b8;--gold:#e0b84a}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:radial-gradient(1200px 600px at 20% -10%,#1d2b24,transparent),var(--bg);color:var(--ink);font:16px/1.5 "PT Sans",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
@@ -111,7 +111,7 @@ button:not(:disabled):hover{filter:brightness(1.1)}
 .rules .ttl small{display:block;font:600 13px/1.15 "Oswald",sans-serif;text-transform:uppercase}
 .rules .ttl b{display:block;font:400 21px/1.1 "Ruslan Display",serif;margin-top:2px}
 .rules p{margin:0 0 6px}
-.rules h2{font:600 14px "Oswald",sans-serif;text-align:center;margin:0 0 4px;text-transform:uppercase}
+.rules h2{font:600 14px "Oswald",sans-serif;text-align:center;margin:0 0 4px;text-transform:uppercase;color:#1e1a14}
 .band{border:1.5px solid #3a2f22;border-bottom:0;padding:4px 6px}
 .band:last-of-type{border-bottom:1.5px solid #3a2f22}
 .band b.t{font:600 13px "Oswald",sans-serif;text-transform:uppercase;margin-right:4px}
@@ -127,25 +127,20 @@ button:not(:disabled):hover{filter:brightness(1.1)}
 <body>
 <main class="app">
   <div class="board">
-    <div class="ttlbox"><h1>Раковская <br>тропа</h1><p>1920-е · Раков → кордон → Менск</p></div>
-    <svg id="map" role="img" aria-label="Карта пути из Ракова в Менск"></svg>
+    <div class="ttlbox"><h1>Трапа <br>перамытніка</h1><p>1920-я · Ракаў → мяжа → Менск</p></div>
+    <svg id="map" role="img" aria-label="Мапа шляху з Ракава ў Менск"></svg>
   </div>
   <div class="row2">
     <section class="stats" id="stats"></section>
     <section class="card" id="card" aria-live="polite"></section>
     <section class="log">
-      <div class="tabs" role="tablist"><button role="tab" class="tab" id="t-now" aria-selected="true" aria-controls="p-now">Сейчас</button><button role="tab" class="tab" id="t-routes" aria-selected="false" aria-controls="p-routes">Маршруты <span id="rc"></span></button><button role="tab" class="tab" id="t-rules" aria-selected="false" aria-controls="p-rules">Правила</button></div>
-      <div class="pane" id="p-now" role="tabpanel"><h2>Угрозы на карте</h2><div id="threats"></div><h2>Журнал</h2><div class="lw"><p class="empty">Ходов пока нет.</p><ol id="log"></ol></div></div>
+      <div class="tabs" role="tablist"><button role="tab" class="tab" id="t-now" aria-selected="true" aria-controls="p-now">Цяпер</button><button role="tab" class="tab" id="t-routes" aria-selected="false" aria-controls="p-routes">Маршруты <span id="rc"></span></button><button role="tab" class="tab" id="t-rules" aria-selected="false" aria-controls="p-rules">Правілы</button></div>
+      <div class="pane" id="p-now" role="tabpanel"><h2>Пагрозы на мапе</h2><div id="threats"></div><h2>Журнал</h2><div class="lw"><p class="empty">Хадоў пакуль няма.</p><ol id="log"></ol></div></div>
       <div class="pane" id="p-routes" role="tabpanel" hidden><div class="rsum" id="rsum"></div><div class="lw" id="routes"></div></div>
       <div class="pane" id="p-rules" role="tabpanel" hidden>
       <div class="rules" id="rules">
       <div>
-        <div class="ttl"><small>Кордон смеётся над твоим</small><b>ТОВАРОМ</b></div>
-        <p>Ночью ты выходишь из <b>Ракова</b>. Впереди кордон, болота и Ислочь, а в <b>Менске</b> товар ждут перекупщики.</p>
-        <p>Бросок за товар: +1к6 <b>отрезов шёлка</b>, +1к6 <b>кож</b>, +1к6×5 <b>злотых</b>. Сил <b>10</b>, это и максимум. Силы кончились, и путь окончен!</p>
-        <p>Каждый ход шагни на соседний гекс и разыграй <b>событие местности</b>. Игра кончается в Менске.</p>
-        <div class="sc"><h2>Подсчёт</h2><p style="margin:0">10 очков за отрез шёлка, 5 за кожу, 1 за злотый. Меньше 50, и над тобой смеются все перекупщики Менска…</p></div>
-        <p class="note">Карта новая каждую партию. <b>Колода ночи:</b> каждый 3-й ход тяни карту. <b>Боссы</b> видны на карте и ходят. Встреча с боссом заменяет событие, проводник уводит и от него. Нет товара для «ИЛИ»: плати силами. По мотивам «The Gods Laugh at Your Spoils».</p>
+        <div class="sc"><h2>Падлік</h2><p style="margin:0">10 ачкоў за адрэз шоўку, 5 за скуру, 1 за злоты. Менш за 50 — і з цябе смяюцца ўсе перакупшчыкі Менска…</p></div>
       </div>
       <div id="bands"></div>
     </div>
@@ -163,8 +158,8 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const ROM=['','I','II','III'];
 
 const T={
- field:{name:'Поле',c:'#cdb27c'},forest:{name:'Пуща',c:'#69a266'},river:{name:'Ислочь',c:'#67a3c9'},
- road:{name:'Большак',c:'#c9c870'},swamp:{name:'Болото',c:'#9884b4'},end:{name:'Менск',c:'#c95c52'},start:{name:'Раков',c:'#7c8590'}};
+ field:{name:'Поле',c:'#cdb27c'},forest:{name:'Пушча',c:'#69a266'},river:{name:'Іслач',c:'#67a3c9'},
+ road:{name:'Бальшак',c:'#c9c870'},swamp:{name:'Балота',c:'#9884b4'},end:{name:'Менск',c:'#c95c52'},start:{name:'Ракаў',c:'#7c8590'}};
 const RAW=[[0,2,'end'],[1,1,'swamp',1],[1,3,'road'],[2,0,'field'],[2,2,'forest'],[2,4,'road'],[3,1,'road'],[3,3,'road'],
  [4,0,'field'],[4,2,'forest'],[4,4,'forest'],[5,1,'river'],[5,3,'swamp',2],[6,0,'river'],[6,2,'field'],[6,4,'field'],
  [7,1,'river'],[7,3,'river'],[8,0,'forest'],[8,2,'swamp',3],[8,4,'river'],[9,1,'forest'],[9,3,'field'],[10,2,'start']];
@@ -185,27 +180,27 @@ const GL={
  start:'<path class="gf" d="M-14 6 V-4 H-6 V-14 L0 -22 L6 -14 V-4 H14 V6Z"/><path class="gl" d="M0 -22 V-30 M-3 -26 H3"/>'};
 
 const EV={
- field:r=>r<=3?{n:'Конный разъезд',x:'Пограничники заметили тебя посреди поля.',bad:1,ch:[{l:'Уходить бурьяном',f:{hp:-3}},{l:'Сбросить кожу',f:{tr:-1},need:'tr'}]}
-  :{n:'Брошенный воз',x:'У межи стоит воз без хозяина. Кое-что в нём осталось.',ch:[{l:'Забрать',f:{tr:1}}]},
- forest:r=>r<=2?{n:'Волки',x:'Стая идёт по следу до самого рассвета.',bad:1,ch:[{l:'Отбиваться',f:{hp:-2}}]}
-  :r<=4?{n:'Лесные хлопцы',x:'Чужая шайка берёт «мыто» за тропу. И это ещё не всё…',bad:1,again:1,ch:[{l:'Заплатить',f:{gold:-1}}]}
-  :{n:'Знакомый лесник',x:'Старый лесник пускает в сторожку: свой человек.',ch:[{l:'Отоспаться',f:{hp:1}},{l:'Забрать старый долг',f:{gold:'d6'}}]},
- river:r=>r==1?{n:'Брод подвёл',x:'Течение сбило с ног, отрез шёлка намок и пропал.',bad:1,ch:[{l:'Ох…',f:{gem:-1}}]}
-  :r==2?{n:'Мокрый тюк',x:'Связка кож сорвалась с плеча и уплыла по Ислочи.',bad:1,ch:[{l:'Проводить взглядом',f:{tr:-1}}]}
-  :r==3?{n:'Перевозчик',x:'Лодочник молчит, но ладонь держит открытой. Дальше будет ещё бросок.',bad:1,again:1,ch:[{l:'Заплатить',f:{gold:-1}}]}
-  :r==4?{n:'Ледяная вода',x:'Брод глубже, чем говорили. Ноги сводит. Дальше будет ещё бросок.',bad:1,again:1,ch:[{l:'Терпеть',f:{hp:-1}}]}
-  :{n:'Рыбаки у костра',x:'Рыбаки делятся ухой и не задают вопросов.',ch:[{l:'Поесть ухи',f:{hp:2}},{l:'Продать им махорку',f:{gold:2}}]},
- road:r=>r<=2?{n:'Налётчики',x:'На большаке тебя ждут с обрезом.',bad:1,ch:[{l:'Прорываться',f:{hp:-2}},{l:'Отдать кожу',f:{tr:-1},need:'tr'}]}
-  :r<=4?{n:'Таможенный объездчик',x:'Объездчик знает тебя в лицо. Его молчание стоит денег.',bad:1,ch:[{l:'Сунуть в лапу',f:{gold:'-d6'}}]}
-  :{n:'Корчма у большака',x:'Тёплая корчма. Тут можно нанять проводника или подкрепиться.',shop:1},
- swamp:r=>r==1?{n:'Застава',x:'У гати стоит наряд с собакой.',bad:1,ch:[{l:'Уходить топью',f:{hp:'-d6'}},{l:'Откупиться',f:{gem:-1},need:'gem'}]}
-  :r==2?{n:'Трясина',x:'Топь затягивает по пояс.',bad:1,ch:[{l:'Выбираться',f:{hp:-3}},{l:'Бросить кожу',f:{tr:-1},need:'tr'}]}
-  :r==3?{n:'Провал гати',x:'Бревно гати проломилось под ногой. Беда не ходит одна…',bad:1,again:1,ch:[{l:'Выбираться',f:{hp:-2}}]}
-  :r==4?{n:'Старый схрон',x:'Под корнями ольхи чей-то забытый схрон.',ch:[{l:'Забрать',f:{tr:1}}]}
-  :r==5?{n:'Тюк у часовни',x:'У разбитой часовни чей-то брошенный тюк с шёлком.',ch:[{l:'Забрать',f:{gem:1}}]}
-  :{n:'Тайная гать',x:'Старая тропа через туман. Куда выведет, неизвестно.',portal:1}};
+ field:r=>r<=3?{n:'Конны раз’езд',x:'Памежнікі заўважылі цябе пасярод поля.',bad:1,ch:[{l:'Уцякаць праз пустазелле',f:{hp:-3}},{l:'Скінуць скуру',f:{tr:-1},need:'tr'}]}
+  :{n:'Кінуты воз',x:'Ля мяжы стаіць воз без гаспадара. Сёе-тое ў ім засталося.',ch:[{l:'Забраць',f:{tr:1}}]},
+ forest:r=>r<=2?{n:'Ваўкі',x:'Зграя ідзе па следзе да самага світання.',bad:1,ch:[{l:'Адбівацца',f:{hp:-2}}]}
+  :r<=4?{n:'Лясныя хлопцы',x:'Чужая шайка бярэ «мыта» за сцежку. І гэта яшчэ не ўсё…',bad:1,again:1,ch:[{l:'Заплаціць',f:{gold:-1}}]}
+  :{n:'Знаёмы ляснік',x:'Стары ляснік пускае ў вартоўню: свой чалавек.',ch:[{l:'Адаспацца',f:{hp:1}},{l:'Забраць стары доўг',f:{gold:'d6'}}]},
+ river:r=>r==1?{n:'Брод падвёў',x:'Плынь збіла з ног, адрэз шоўку намок і прапаў.',bad:1,ch:[{l:'Ох…',f:{gem:-1}}]}
+  :r==2?{n:'Мокры клунак',x:'Звязак скур сарваўся з пляча і паплыў па Іслачы.',bad:1,ch:[{l:'Правесці позіркам',f:{tr:-1}}]}
+  :r==3?{n:'Перавозчык',x:'Лодачнік маўчыць, але далонь трымае адкрытай. Далей будзе яшчэ кідок.',bad:1,again:1,ch:[{l:'Заплаціць',f:{gold:-1}}]}
+  :r==4?{n:'Ледзяная вада',x:'Брод глыбейшы, чым казалі. Ногі зводзіць. Далей будзе яшчэ кідок.',bad:1,again:1,ch:[{l:'Цярпець',f:{hp:-1}}]}
+  :{n:'Рыбакі ля вогнішча',x:'Рыбакі дзеляцца юшкай і не задаюць пытанняў.',ch:[{l:'Пасёрбаць юшкі',f:{hp:2}},{l:'Прадаць ім махорку',f:{gold:2}}]},
+ road:r=>r<=2?{n:'Налётчыкі',x:'На бальшаку цябе чакаюць з абрэзам.',bad:1,ch:[{l:'Прарывацца',f:{hp:-2}},{l:'Аддаць скуру',f:{tr:-1},need:'tr'}]}
+  :r<=4?{n:'Мытны аб’ездчык',x:'Аб’ездчык ведае цябе ў твар. Яго маўчанне каштуе грошай.',bad:1,ch:[{l:'Сунуць у лапу',f:{gold:'-d6'}}]}
+  :{n:'Карчма ля бальшака',x:'Цёплая карчма. Тут можна наняць правадніка або падсілкавацца.',shop:1},
+ swamp:r=>r==1?{n:'Застава',x:'Ля гаці стаіць нарад з сабакам.',bad:1,ch:[{l:'Сыходзіць праз дрыгву',f:{hp:'-d6'}},{l:'Адкупіцца',f:{gem:-1},need:'gem'}]}
+  :r==2?{n:'Дрыгва',x:'Багна зацягвае па пояс.',bad:1,ch:[{l:'Выбірацца',f:{hp:-3}},{l:'Кінуць скуру',f:{tr:-1},need:'tr'}]}
+  :r==3?{n:'Правал гаці',x:'Бервяно гаці праламілася пад нагой. Бяда не ходзіць адна…',bad:1,again:1,ch:[{l:'Выбірацца',f:{hp:-2}}]}
+  :r==4?{n:'Стары схоў',x:'Пад каранямі вольхі чыйсьці забыты схоў.',ch:[{l:'Забраць',f:{tr:1}}]}
+  :r==5?{n:'Клунак ля капліцы',x:'Ля разбітай капліцы чыйсьці кінуты клунак з шоўкам.',ch:[{l:'Забраць',f:{gem:1}}]}
+  :{n:'Тайная гаць',x:'Старая сцежка праз туман. Куды выведзе, невядома.',portal:1}};
 
-const FORMS={hp:['сила','силы','сил'],gem:['отрез шёлка','отреза шёлка','отрезов шёлка'],tr:['кожа','кожи','кож'],gold:['злотый','злотых','злотых']};
+const FORMS={hp:['сіла','сілы','сіл'],gem:['адрэз шоўку','адрэзы шоўку','адрэзаў шоўку'],tr:['скура','скуры','скур'],gold:['злоты','злотыя','злотых']};
 const pl=(n,f)=>{n=Math.abs(n);const a=n%10,b=n%100;return f[(a==1&&b!=11)?0:(a>=2&&a<=4&&(b<10||b>=20))?1:2]};
 const fxText=f=>Object.entries(f).map(([k,v])=>typeof v=='string'?`${v[0]=='-'?'−':'+'}1к6 ${FORMS[k][2]}`:`${v>0?'+':'−'}${Math.abs(v)} ${pl(v,FORMS[k])}`).join(', ');
 const MAX={hp:10};
@@ -226,7 +221,7 @@ function log(t){S.log.unshift(t);$log.innerHTML=S.log.map(l=>`<li>${l}</li>`).jo
 
 function face(n){
  const P={1:[[2,2]],2:[[1,1],[3,3]],3:[[1,1],[2,2],[3,3]],4:[[1,1],[3,1],[1,3],[3,3]],5:[[1,1],[3,1],[2,2],[1,3],[3,3]],6:[[1,1],[3,1],[1,2],[3,2],[1,3],[3,3]]}[n];
- return `<svg viewBox="0 0 64 64" aria-label="Кубик: ${n}"><rect x="3" y="3" width="58" height="58" rx="12" fill="#efe7d4" stroke="#b9ab8c" stroke-width="2"/>${P.map(([x,y])=>`<circle cx="${x*16}" cy="${y*16}" r="5.5" fill="${n==1?'#d4423a':'#1c1814'}"/>`).join('')}</svg>`;
+ return `<svg viewBox="0 0 64 64" aria-label="Кубік: ${n}"><rect x="3" y="3" width="58" height="58" rx="12" fill="#efe7d4" stroke="#b9ab8c" stroke-width="2"/>${P.map(([x,y])=>`<circle cx="${x*16}" cy="${y*16}" r="5.5" fill="${n==1?'#d4423a':'#1c1814'}"/>`).join('')}</svg>`;
 }
 async function anim(el){const v=d6();if(!reduce)for(let k=0;k<9;k++){el.innerHTML=face(d6());await sleep(55)}el.innerHTML=face(v);return v}
 
@@ -237,17 +232,17 @@ const ICON={
  guide:'<svg viewBox="0 0 28 28"><path d="M9 6h10l2 4H7z" fill="#7a8a80"/><rect x="8" y="10" width="12" height="13" rx="2" fill="#e0b84a"/><path d="M8 23h12" stroke="#7a8a80" stroke-width="3"/></svg>'};
 
 function drawStats(){
- $stats.innerHTML=`<div class="hp"><span>Силы</span><div class="pips">${Array.from({length:10},(_,i)=>`<i class="pip ${i<S.hp?'on':''}"></i>`).join('')}</div><b style="font-family:Oswald">${S.hp}/10</b></div>
- <div class="res">${[['gem','Шёлк'],['tr','Кожа'],['gold','Злотые'],['guide','Проводник']].map(([k,l])=>`<div class="tile">${ICON[k]}<b>${S[k]}</b><span>${l}</span></div>`).join('')}</div>
- <div class="score"><span>Товар стоит: <b>${score()}</b> очков (нужно 50)</span><span>Ход: <b>${S.turn}</b></span></div>`;
+ $stats.innerHTML=`<div class="hp"><span>Сілы</span><div class="pips">${Array.from({length:10},(_,i)=>`<i class="pip ${i<S.hp?'on':''}"></i>`).join('')}</div><b style="font-family:Oswald">${S.hp}/10</b></div>
+ <div class="res">${[['gem','Шоўк'],['tr','Скура'],['gold','Злотыя'],['guide','Праваднік']].map(([k,l])=>`<div class="tile">${ICON[k]}<b>${S[k]}</b><span>${l}</span></div>`).join('')}</div>
+ <div class="score"><span>Тавар каштуе: <b>${score()}</b> ачкоў (трэба 50)</span><span>Ход: <b>${S.turn}</b></span></div>`;
 }
 function drawMap(){
  const reach=S.phase=='move'&&!busy?HEX.map((_,i)=>i!=S.pos&&adj(S.pos,i)):[];
  const bx=pad+s+5.5*1.5*s;
  const pts=S.path.map(i=>`${HEX[i].x.toFixed(1)},${HEX[i].y.toFixed(1)}`).join(' ');
  const h=HEX[S.pos];
- svg.innerHTML=`<defs><clipPath id="hc"><polygon points="${HPC}"/></clipPath></defs>`+HEX.map((h,i)=>`<g class="hx ${reach[i]?'can':S.phase=='move'&&!busy&&i!=S.pos?'dim':''}" data-i="${i}" ${reach[i]?`tabindex="0" role="button" aria-label="Идти: ${T[h.t].name}"`:''} transform="translate(${h.x.toFixed(1)},${h.y.toFixed(1)})"><g class="tl"><image href="tiles/${h.img}.jpg" x="${(-s*.985).toFixed(1)}" y="${(-w/2*.985).toFixed(1)}" width="${(2*s*.985).toFixed(1)}" height="${(w*.985).toFixed(1)}" preserveAspectRatio="none" clip-path="url(#hc)"/><polygon points="${HP}" fill="none"/></g>${h.t=='swamp'?`<text y="${s*.5}">Болото ${ROM[h.n]}</text><text y="${s*.73}">${h.n*2-1}–${h.n*2}</text>`:`<text y="${s*.7}">${T[h.t].name}</text>`}</g>`).join('')
- +`<g pointer-events="none"><line x1="${bx}" x2="${bx}" y1="14" y2="${VH-4}" stroke="#b3241c" stroke-width="2.5" stroke-dasharray="10 6" opacity=".75"/><rect x="${bx-32}" y="1" width="64" height="15" rx="3" fill="#b3241c"/><text x="${bx}" y="12" text-anchor="middle" font-family="Oswald" font-size="10" fill="#fff">КОРДОН</text></g>`
+ svg.innerHTML=`<defs><clipPath id="hc"><polygon points="${HPC}"/></clipPath></defs>`+HEX.map((h,i)=>`<g class="hx ${reach[i]?'can':S.phase=='move'&&!busy&&i!=S.pos?'dim':''}" data-i="${i}" ${reach[i]?`tabindex="0" role="button" aria-label="Ісці: ${T[h.t].name}"`:''} transform="translate(${h.x.toFixed(1)},${h.y.toFixed(1)})"><g class="tl"><image href="tiles/${h.img}.jpg" x="${(-s*.985).toFixed(1)}" y="${(-w/2*.985).toFixed(1)}" width="${(2*s*.985).toFixed(1)}" height="${(w*.985).toFixed(1)}" preserveAspectRatio="none" clip-path="url(#hc)"/><polygon points="${HP}" fill="none"/></g>${h.t=='swamp'?`<text y="${s*.5}">Балота ${ROM[h.n]}</text><text y="${s*.73}">${h.n*2-1}–${h.n*2}</text>`:`<text y="${s*.7}">${T[h.t].name}</text>`}</g>`).join('')
+ +`<g pointer-events="none"><line x1="${bx}" x2="${bx}" y1="14" y2="${VH-4}" stroke="#b3241c" stroke-width="2.5" stroke-dasharray="10 6" opacity=".75"/><rect x="${bx-32}" y="1" width="64" height="15" rx="3" fill="#b3241c"/><text x="${bx}" y="12" text-anchor="middle" font-family="Oswald" font-size="10" fill="#fff">МЯЖА</text></g>`
  +(S.path.length>1?`<polyline points="${pts}" fill="none" stroke="#7a1d17" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round" opacity=".8" pointer-events="none"/>`:'')
  +S.bosses.map(b=>`<g transform="translate(${HEX[b.pos].x.toFixed(1)},${(HEX[b.pos].y-6).toFixed(1)})" pointer-events="none" class="fig">${bossToken(b.k)}</g>`).join('')
  +`<g transform="translate(${h.x.toFixed(1)},${h.y.toFixed(1)})" pointer-events="none" class="fig"><ellipse class="sh" cy="${(s*.44).toFixed(1)}" rx="22" ry="7.5"/><image href="tiles/hero.webp" x="-20.4" y="${(s*.47-68).toFixed(1)}" width="40.8" height="68"/></g>`;
@@ -275,43 +270,43 @@ function newGame(){
  buildMap();
  S={hp:10,gem:0,tr:0,gold:0,guide:0,pos:HEX.length-1,path:[HEX.length-1],phase:'intro',turn:0,log:[],bosses:[],deck:[],boat:0};
  $log.innerHTML='';draw();
- card(`<p class="k">Раков, ночь</p><h3>Пора в путь</h3><p>Тюки с польским товаром увязаны, злотые зашиты в пояс. Этой ночью тропа легла по-новому: смотри на карту и прокладывай путь до Менска.</p>`,
-  [{l:'Бросить за товар',sub:'1к6 отрезов шёлка, 1к6 кож, 1к6×5 злотых',fn:rollSpoils}]);
+ card(`<p class="k">Ракаў, ноч</p><h3>Пара ў дарогу</h3><p>Клункі з польскім таварам звязаныя, злотыя зашытыя ў пояс. Гэтай ноччу сцежка лягла па-новаму: глядзі на мапу і пракладай шлях да Менска.</p>`,
+  [{l:'Кінуць за тавар',sub:'1к6 адрэзаў шоўку, 1к6 скур, 1к6×5 злотых',fn:rollSpoils}]);
 }
 async function rollSpoils(){
  busy=1;
- card(`<p class="k">Товар</p><div class="dice"><div class="die" id="a"></div><div class="die" id="b"></div><div class="die" id="c"></div></div>`,[]);
+ card(`<p class="k">Тавар</p><div class="dice"><div class="die" id="a"></div><div class="die" id="b"></div><div class="die" id="c"></div></div>`,[]);
  const [a,b,c]=await Promise.all(['#a','#b','#c'].map(q=>anim($(q))));
  S.gem=a;S.tr=b;S.gold=c*5;busy=0;
- log(`Товар: ${a} ${pl(a,FORMS.gem)}, ${b} ${pl(b,FORMS.tr)}, ${c*5} ${pl(c*5,FORMS.gold)}.`);
- const k0=rnd(['gpu','band','wolves','kop']);spawn(k0);log(`На карте: ${BOSS[k0].n}.`);
- toMove(`Товар: ${a} ${pl(a,FORMS.gem)}, ${b} ${pl(b,FORMS.tr)}, ${c*5} ${pl(c*5,FORMS.gold)}. Стоит ${score()} очков. На тропе уже ждёт: ${BOSS[k0].n}.`);
+ log(`Тавар: ${a} ${pl(a,FORMS.gem)}, ${b} ${pl(b,FORMS.tr)}, ${c*5} ${pl(c*5,FORMS.gold)}.`);
+ const k0=rnd(['gpu','band','wolves','kop']);spawn(k0);log(`На мапе: ${BOSS[k0].n}.`);
+ toMove(`Тавар: ${a} ${pl(a,FORMS.gem)}, ${b} ${pl(b,FORMS.tr)}, ${c*5} ${pl(c*5,FORMS.gold)}. Каштуе ${score()} ачкоў. На сцежцы ўжо чакае: ${BOSS[k0].n}.`);
 }
 function toMove(msg){
  S.phase='move';draw();
- card(`<p class="k">Ход ${S.turn+1}</p>${msg?`<p class="prev">${msg}</p>`:''}<p>Выбери соседний гекс на карте: доступные светлые, в рамке, остальные притенены.</p>`,[]);
+ card(`<p class="k">Ход ${S.turn+1}</p>${msg?`<p class="prev">${msg}</p>`:''}<p>Выберы суседні гекс на мапе: даступныя светлыя, у рамцы, астатнія прыцемненыя.</p>`,[]);
 }
 function moveTo(i){
  if(S.phase!='move'||busy||i==S.pos||!adj(S.pos,i))return;
  S.pos=i;S.path.push(i);S.turn++;const t=HEX[i].t;
  if(t=='end')return finish();
  const bb=bossAt(i);if(bb)return encounter(bb,endTurn);
- if(t=='start'){log('Вернулся в Раков.');return endTurn('Вернулся в Раков. Дома тихо, ничего не случилось.')}
+ if(t=='start'){log('Вярнуўся ў Ракаў.');return endTurn('Вярнуўся ў Ракаў. Дома ціха, нічога не здарылася.')}
  if(S.turn%3==0)return nightCard(t);
  terrain(t);
 }
 async function runEvent(t,prev,again){
  S.phase='event';busy=1;draw();
- card(`<p class="k">${T[t].name}${again?' · бросок ещё раз':''}</p>${prev?`<p class="prev">${prev}</p>`:''}<div class="roll"><div class="die" id="die"></div><p>Бросок…</p></div>`,[]);
+ card(`<p class="k">${T[t].name}${again?' · кідок яшчэ раз':''}</p>${prev?`<p class="prev">${prev}</p>`:''}<div class="roll"><div class="die" id="die"></div><p>Кідок…</p></div>`,[]);
  const r=await anim($('#die'));busy=0;
  showEvent(t,r,EV[t](r),prev);
 }
 function showEvent(t,r,ev,prev){
- const head=`<p class="k">${T[t].name} · выпало ${r}</p>${prev?`<p class="prev">${prev}</p>`:''}<div class="roll"><div class="die">${face(r)}</div><div><h3>${ev.n}</h3><p>${ev.x}</p></div></div>`;
+ const head=`<p class="k">${T[t].name} · выпала ${r}</p>${prev?`<p class="prev">${prev}</p>`:''}<div class="roll"><div class="die">${face(r)}</div><div><h3>${ev.n}</h3><p>${ev.x}</p></div></div>`;
  if(ev.shop)return shop(head);
- let b=ev.portal?[{l:'Идти по гати',sub:'1к6: 1–2 → Болото I, 3–4 → II, 5–6 → III',fn:portal}]
-  :ev.ch.map(c=>({l:c.l,sub:fxText(c.f)+(c.need&&S[c.need]<1?' (нечего отдать)':''),dis:c.need&&S[c.need]<1,fn:()=>resolve(t,ev,c)}));
- if(ev.bad&&S.guide>0)b.push({l:'Проводник ведёт в обход',sub:'−1 проводник, событие пропущено',cls:'alt',fn:()=>{S.guide--;log(`${T[t].name}: ${ev.n}, проводник увёл в обход.`);endTurn(`${ev.n}: проводник увёл тебя в обход.`)}});
+ let b=ev.portal?[{l:'Ісці па гаці',sub:'1к6: 1–2 → Балота I, 3–4 → II, 5–6 → III',fn:portal}]
+  :ev.ch.map(c=>({l:c.l,sub:fxText(c.f)+(c.need&&S[c.need]<1?' (няма чаго аддаць)':''),dis:c.need&&S[c.need]<1,fn:()=>resolve(t,ev,c)}));
+ if(ev.bad&&S.guide>0)b.push({l:'Праваднік вядзе ў абход',sub:'−1 праваднік, падзея прапушчана',cls:'alt',fn:()=>{S.guide--;log(`${T[t].name}: ${ev.n}, праваднік вывеў у абход.`);endTurn(`${ev.n}: праваднік вывеў цябе ў абход.`)}});
  card(head,b);
 }
 function resolve(t,ev,c){
@@ -322,30 +317,30 @@ function resolve(t,ev,c){
 }
 function shop(head){
  card(head,[
-  {l:'Проводник',sub:'5 зл. · обход беды',dis:S.gold<5,fn:()=>{S.gold-=5;S.guide++;log('Корчма: нанят проводник (−5 зл.).');draw();shop(head)}},
-  {l:'Чарка',sub:'2 зл. · +1 сила',dis:S.gold<2||S.hp>=10,fn:()=>{S.gold-=2;S.hp++;log('Корчма: +1 сила (−2 зл.).');draw();shop(head)}},
-  {l:'Идти дальше',cls:'alt',fn:()=>endTurn('Корчма осталась позади.')}]);
+  {l:'Праваднік',sub:'5 зл. · абход бяды',dis:S.gold<5,fn:()=>{S.gold-=5;S.guide++;log('Карчма: наняты праваднік (−5 зл.).');draw();shop(head)}},
+  {l:'Чарка',sub:'2 зл. · +1 сіла',dis:S.gold<2||S.hp>=10,fn:()=>{S.gold-=2;S.hp++;log('Карчма: +1 сіла (−2 зл.).');draw();shop(head)}},
+  {l:'Ісці далей',cls:'alt',fn:()=>endTurn('Карчма засталася ззаду.')}]);
 }
 async function portal(){
- busy=1;card(`<p class="k">Тайная гать</p><div class="roll"><div class="die" id="die"></div><p>Туман сгущается…</p></div>`,[]);
+ busy=1;card(`<p class="k">Тайная гаць</p><div class="roll"><div class="die" id="die"></div><p>Туман гусцее…</p></div>`,[]);
  const r=await anim($('#die'));busy=0;const n=Math.ceil(r/2);const i=HEX.findIndex(h=>h.t=='swamp'&&h.n==n);
- S.pos=i;S.path.push(i);log(`Тайная гать (выпало ${r}) вывела к Болоту ${ROM[n]}.`);
- endTurn(`Гать вывела тебя к Болоту ${ROM[n]} (выпало ${r}).`);
+ S.pos=i;S.path.push(i);log(`Тайная гаць (выпала ${r}) вывела да Балота ${ROM[n]}.`);
+ endTurn(`Гаць вывела цябе да Балота ${ROM[n]} (выпала ${r}).`);
 }
 function dead(what){
- S.phase='over';draw();saveRoute('dead','Сгинул: '+what);
- card(`<p class="k">Конец пути · ход ${S.turn}</p><h3>Силы кончились</h3><p>Последней каплей стало: ${what}. Кордон забрал и тебя, и товар. В Ракове ещё долго будут спорить, где ты сгинул.</p>`,[{l:'Сыграть снова',fn:newGame}]);
+ S.phase='over';draw();saveRoute('dead','Згінуў: '+what);
+ card(`<p class="k">Канец шляху · ход ${S.turn}</p><h3>Сілы скончыліся</h3><p>Апошняй кропляй стала: ${what}. Мяжа забрала і цябе, і тавар. У Ракаве яшчэ доўга будуць спрачацца, дзе ты згінуў.</p>`,[{l:'Згуляць зноў',fn:newGame}]);
 }
 function finish(){
  S.phase='over';draw();const sc=score();
- const v=sc>=100?['Король кордона','Менские перекупщики платят не торгуясь. В Ракове про тебя сложат байку.']
-  :sc>=50?['Дошёл','Ты в Менске. Перекупщики забирают товар, а тебе хватит, чтобы вернуться в Раков с деньгами.']
-  :['Менск смеётся','Столько риска ради этого? Перекупщики смеются над твоим товаром, а в раковской корчме будут смеяться до самой Пасхи.'];
- log(`Менск! Итог: ${sc} очков.`);saveRoute(sc>=50?'win':'poor',v[0]);
- card(`<p class="k">Менск · ход ${S.turn}</p><h3>${v[0]}: ${sc} очков</h3><p>${v[1]}</p><p style="color:var(--mut)">${S.gem} × 10 + ${S.tr} × 5 + ${S.gold} × 1 = ${sc}</p>`,[{l:'Сыграть снова',fn:newGame}]);
+ const v=sc>=100?['Кароль мяжы','Менскія перакупшчыкі плацяць не таргуючыся. У Ракаве пра цябе складуць байку.']
+  :sc>=50?['Дайшоў','Ты ў Менску. Перакупшчыкі забіраюць тавар, а табе хопіць, каб вярнуцца ў Ракаў з грашыма.']
+  :['Менск смяецца','Столькі рызыкі дзеля гэтага? Перакупшчыкі смяюцца з твайго тавару, а ў ракаўскай карчме будуць смяяцца да самага Вялікадня.'];
+ log(`Менск! Вынік: ${sc} ачкоў.`);saveRoute(sc>=50?'win':'poor',v[0]);
+ card(`<p class="k">Менск · ход ${S.turn}</p><h3>${v[0]}: ${sc} ачкоў</h3><p>${v[1]}</p><p style="color:var(--mut)">${S.gem} × 10 + ${S.tr} × 5 + ${S.gold} × 1 = ${sc}</p>`,[{l:'Згуляць зноў',fn:newGame}]);
 }
 
-/* ---------- боссы и колода ночи ---------- */
+/* ---------- босы і калода ночы ---------- */
 const NB=i=>HEX.map((_,j)=>j).filter(j=>j!=i&&adj(i,j));
 function bfs(from){const d=HEX.map(()=>Infinity);d[from]=0;const q=[from];while(q.length){const i=q.shift();for(const j of NB(i))if(d[j]==Infinity){d[j]=d[i]+1;q.push(j)}}return d}
 const DEND=bfs(0);
@@ -353,26 +348,26 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const bossAt=i=>S.bosses.find(b=>b.pos==i);
 const BOSS={
- kop:{n:'Разъезд КОП',tag:'КОП',col:'#23356b',img:'boss_kop',spawn:i=>HEX[i].r>=5&&HEX[i].t!='start',walk:i=>HEX[i].r>=5&&HEX[i].t!='start',
-  how:'Польская сторона. Каждый ход идёт по твоему следу.',meet:'−2 кожи или 1к6: 1–3 → −4 силы',
-  x:'Конный разъезд Корпуса охраны пограничья вышел прямо на тебя.',
-  ch:[{l:'Отдать товар',sub:'−2 кожи',need:()=>S.tr>=2,fn:()=>apply({tr:-2})},
-      {l:'Уходить огородами',sub:'1–3: −4 силы; 4–6: ушёл',roll:r=>r<=3?apply({hp:-4}):'ушёл чисто'}]},
- gpu:{n:'Застава ГПУ',tag:'ГПУ',col:'#2f5d34',img:'boss_gpu',spawn:i=>HEX[i].r<=4&&HEX[i].t!='end',walk:()=>false,
-  how:'Советская сторона. Стоит на месте.',meet:'−1 шёлк и −5 зл. или 1к6: 1–4 → −(1к6+1) сил',
-  x:'Секрет ГПУ перекрыл тропу. Здесь по мелочи не торгуются.',
-  ch:[{l:'Откупиться',sub:'−1 отрез шёлка, −5 злотых',need:()=>S.gem>=1,fn:()=>apply({gem:-1,gold:-5})},
-      {l:'Прорываться',sub:'1–4: −(1к6+1) сил; 5–6: прошёл',roll:r=>r<=4?apply({hp:-(d6()+1)}):'прошёл'}]},
- band:{n:'Банда Чёрного Юзика',tag:'ЮЗИК',col:'#2a2622',img:'boss_band',ar:.658,spawn:i=>HEX[i].t=='road',walk:i=>HEX[i].t=='road'||HEX[i].t=='field',
-  how:'Бродит по большакам и полям.',meet:'−2к6 зл. или драка: 1–2 → −4 силы, 3–6 → −2 силы и +1 шёлк',
-  x:'Чёрный Юзик со своими хлопцами. Свой своего не грабит? Ещё как грабит.',
-  ch:[{l:'Отдать кошель',sub:'−2к6 злотых',fn:()=>apply({gold:-(d6()+d6())})},
-      {l:'Драться',sub:'1–2: −4 силы; 3–6: −2 силы, +1 шёлк',roll:r=>r<=2?apply({hp:-4}):apply({hp:-2,gem:1})}]},
- wolves:{n:'Волчья стая',tag:'ВОЛКИ',col:'#4a4d52',img:'boss_wolves',fh:58,ar:.952,spawn:i=>HEX[i].t=='forest',walk:i=>HEX[i].t=='forest'||HEX[i].t=='field',
-  how:'Бродит по пуще и полям.',meet:'−3 силы или −1 кожа и −1 сила',
-  x:'Стая окружает тебя. Глаза горят из темноты.',
-  ch:[{l:'Отбиваться',sub:'−3 силы',fn:()=>apply({hp:-3})},
-      {l:'Бросить кожу',sub:'−1 кожа, −1 сила',need:()=>S.tr>=1,fn:()=>apply({tr:-1,hp:-1})}]}};
+ kop:{n:'Раз’езд КОП',tag:'КОП',col:'#23356b',img:'boss_kop',spawn:i=>HEX[i].r>=5&&HEX[i].t!='start',walk:i=>HEX[i].r>=5&&HEX[i].t!='start',
+  how:'Польскі бок. Кожны ход ідзе па тваім следзе.',meet:'−2 скуры або 1к6: 1–3 → −4 сілы',
+  x:'Конны раз’езд Корпуса аховы памежжа выйшаў проста на цябе.',
+  ch:[{l:'Аддаць тавар',sub:'−2 скуры',need:()=>S.tr>=2,fn:()=>apply({tr:-2})},
+      {l:'Сыходзіць агародамі',sub:'1–3: −4 сілы; 4–6: сышоў',roll:r=>r<=3?apply({hp:-4}):'сышоў чыста'}]},
+ gpu:{n:'Застава ДПУ',tag:'ДПУ',col:'#2f5d34',img:'boss_gpu',spawn:i=>HEX[i].r<=4&&HEX[i].t!='end',walk:()=>false,
+  how:'Савецкі бок. Стаіць на месцы.',meet:'−1 шоўк і −5 зл. або 1к6: 1–4 → −(1к6+1) сіл',
+  x:'Сакрэт ДПУ перакрыў сцежку. Тут па дробязях не таргуюцца.',
+  ch:[{l:'Адкупіцца',sub:'−1 адрэз шоўку, −5 злотых',need:()=>S.gem>=1,fn:()=>apply({gem:-1,gold:-5})},
+      {l:'Прарывацца',sub:'1–4: −(1к6+1) сіл; 5–6: прайшоў',roll:r=>r<=4?apply({hp:-(d6()+1)}):'прайшоў'}]},
+ band:{n:'Банда Чорнага Юзіка',tag:'ЮЗІК',col:'#2a2622',img:'boss_band',ar:.658,spawn:i=>HEX[i].t=='road',walk:i=>HEX[i].t=='road'||HEX[i].t=='field',
+  how:'Блукае па бальшаках і палях.',meet:'−2к6 зл. або бойка: 1–2 → −4 сілы, 3–6 → −2 сілы і +1 шоўк',
+  x:'Чорны Юзік са сваімі хлопцамі. Свой свайго не грабіць? Яшчэ як грабіць.',
+  ch:[{l:'Аддаць кашалёк',sub:'−2к6 злотых',fn:()=>apply({gold:-(d6()+d6())})},
+      {l:'Біцца',sub:'1–2: −4 сілы; 3–6: −2 сілы, +1 шоўк',roll:r=>r<=2?apply({hp:-4}):apply({hp:-2,gem:1})}]},
+ wolves:{n:'Ваўчыная зграя',tag:'ВАЎКІ',col:'#4a4d52',img:'boss_wolves',fh:58,ar:.952,spawn:i=>HEX[i].t=='forest',walk:i=>HEX[i].t=='forest'||HEX[i].t=='field',
+  how:'Блукае па пушчы і палях.',meet:'−3 сілы або −1 скура і −1 сіла',
+  x:'Зграя акружае цябе. Вочы гараць з цемры.',
+  ch:[{l:'Адбівацца',sub:'−3 сілы',fn:()=>apply({hp:-3})},
+      {l:'Кінуць скуру',sub:'−1 скура, −1 сіла',need:()=>S.tr>=1,fn:()=>apply({tr:-1,hp:-1})}]}};
 function spawn(k){
  if(S.bosses.length>=3)return false;
  const d=bfs(S.pos);const c=HEX.map((_,i)=>i).filter(i=>BOSS[k].spawn(i)&&!bossAt(i)&&d[i]>=2);
@@ -404,74 +399,74 @@ function bossToken(k,big){
 const bossSvg=k=>BOSS[k].img?`<img src="tiles/${BOSS[k].img}.webp" alt="" class="bp">`:`<svg viewBox="-24 -24 48 48">${bossToken(k)}</svg>`;
 function encounter(b,next,came){
  S.phase='event';draw();const D=BOSS[b.k];
- const head=`<p class="k">Босс · ${came?'вышел на тебя':'ты наткнулся'}</p><div class="roll"><div class="die">${bossSvg(b.k)}</div><div><h3>${D.n}</h3><p>${D.x}</p></div></div>`;
+ const head=`<p class="k">Бос · ${came?'выйшаў на цябе':'ты натрапіў'}</p><div class="roll"><div class="die">${bossSvg(b.k)}</div><div><h3>${D.n}</h3><p>${D.x}</p></div></div>`;
  const fin=txt=>{S.bosses=S.bosses.filter(x=>x!==b);log(`${D.n}: ${txt}.`);draw();if(S.hp<=0)return dead(D.n);next(`${D.n}: ${txt}.`)};
  const btn=D.ch.map(c=>({l:c.l,sub:c.sub,dis:c.need&&!c.need(),fn:async()=>{
-  if(c.roll){busy=1;card(`<p class="k">${D.n}</p><div class="roll"><div class="die" id="die"></div><p>${c.l}…</p></div>`,[]);const r=await anim($('#die'));busy=0;fin(`выпало ${r}, ${c.roll(r)}`)}
+  if(c.roll){busy=1;card(`<p class="k">${D.n}</p><div class="roll"><div class="die" id="die"></div><p>${c.l}…</p></div>`,[]);const r=await anim($('#die'));busy=0;fin(`выпала ${r}, ${c.roll(r)}`)}
   else fin(c.fn())}}));
- if(S.guide>0)btn.push({l:'Проводник уводит',sub:'−1 проводник',cls:'alt',fn:()=>{S.guide--;fin('проводник увёл, босс потерял след')}});
+ if(S.guide>0)btn.push({l:'Праваднік выводзіць',sub:'−1 праваднік',cls:'alt',fn:()=>{S.guide--;fin('праваднік вывеў, бос згубіў след')}});
  card(head,btn);
 }
 const MOON='<svg viewBox="0 0 64 64"><rect x="3" y="3" width="58" height="58" rx="12" fill="#1b2a40" stroke="#3c5577" stroke-width="2"/><circle cx="34" cy="28" r="14" fill="#efe7d4"/><circle cx="41" cy="23" r="12" fill="#1b2a40"/><circle cx="16" cy="46" r="1.6" fill="#efe7d4"/><circle cx="48" cy="48" r="1.2" fill="#efe7d4"/><circle cx="14" cy="16" r="1.2" fill="#efe7d4"/></svg>';
 const CARDS=[
- {n:'Туман с Ислочи',x:'Туман лёг на низины. В этот ход событие местности не разыгрывается.',skip:1},
- {n:'Полнолуние',x:'В лунную ночь из пущи вышла волчья стая.',spawn:'wolves'},
- {n:'Прикормленный стражник',x:'Знакомый стражник за пару злотых покажет тропу.',ch:[{l:'Заплатить',sub:'−2 злотых, +1 проводник',need:()=>S.gold>=2,fn:()=>{S.gold-=2;S.guide++;return '+1 проводник за 2 злотых'}},{l:'Отказаться',cls:'alt',fn:()=>'отказался'}]},
- {n:'Сексот',x:'Человек из местечка шепчет про короткую тропу. Может, и не врёт.',ch:[{l:'Идти короткой тропой',sub:'2 гекса к Менску; 1–3: засада, −3 силы',fn:'sexot'},{l:'Не верить',cls:'alt',fn:()=>'не поверил'}]},
- {n:'Попутчик-новичок',x:'Молодой хлопец просится в долю и тащит свой тюк.',ch:[{l:'Взять в долю',sub:'+1 отрез шёлка, −2 силы',fn:()=>apply({gem:1,hp:-2})},{l:'Отказать',cls:'alt',fn:()=>'отказал'}]},
- {n:'Ночлег на хуторе',x:'Хуторянка пускает обсушиться и поспать.',ch:[{l:'Заплатить злотыми',sub:'−2 злотых, +3 силы',need:()=>S.gold>=2&&S.hp<10,fn:()=>{S.gold-=2;return '−2 злотых, '+apply({hp:3})}},{l:'Заплатить кожей',sub:'−1 кожа, +3 силы',need:()=>S.tr>=1&&S.hp<10,fn:()=>{S.tr--;return '−1 кожа, '+apply({hp:3})}},{l:'Идти дальше',cls:'alt',fn:()=>'не остался'}]},
- {n:'Слух о награде',x:'За твою голову обещана награда. На советской стороне встала застава.',spawn:'gpu'},
- {n:'Тайник в дупле',x:'В дупле старого дуба чей-то тайник.',ch:[{l:'Забрать',sub:'+1к6 злотых',fn:()=>apply({gold:'d6'})}]},
- {n:'Порвался тюк',x:'Лямка лопнула, товар сыплется в грязь.',ch:[{l:'Выменять верёвку',sub:'−2 злотых',need:()=>S.gold>=2,fn:()=>apply({gold:-2})},{l:'Бросить кожу',sub:'−1 кожа',need:()=>S.tr>=1,fn:()=>apply({tr:-1})}]},
- {n:'Брошенная лодка',x:'У берега качается чужая лодка. Следующая Ислочь пройдёт без события.',boat:1},
- {n:'Облава',x:'Поляки устроили облаву. По твоему следу пошёл разъезд КОП.',spawn:'kop'},
- {n:'Чёрный Юзик',x:'Банда Чёрного Юзика вышла на большак.',spawn:'band'}];
+ {n:'Туман з Іслачы',x:'Туман лёг на нізіны. У гэты ход падзея мясцовасці не разыгрываецца.',skip:1},
+ {n:'Поўня',x:'У месячную ноч з пушчы выйшла ваўчыная зграя.',spawn:'wolves'},
+ {n:'Прыкормлены вартавы',x:'Знаёмы вартавы за пару злотых пакажа сцежку.',ch:[{l:'Заплаціць',sub:'−2 злотых, +1 праваднік',need:()=>S.gold>=2,fn:()=>{S.gold-=2;S.guide++;return '+1 праваднік за 2 злотыя'}},{l:'Адмовіцца',cls:'alt',fn:()=>'адмовіўся'}]},
+ {n:'Сексот',x:'Чалавек з мястэчка шэпча пра кароткую сцежку. Можа, і не хлусіць.',ch:[{l:'Ісці кароткай сцежкай',sub:'2 гексы да Менска; 1–3: засада, −3 сілы',fn:'sexot'},{l:'Не верыць',cls:'alt',fn:()=>'не паверыў'}]},
+ {n:'Спадарожнік-навічок',x:'Малады хлопец просіцца ў долю і цягне свой клунак.',ch:[{l:'Узяць у долю',sub:'+1 адрэз шоўку, −2 сілы',fn:()=>apply({gem:1,hp:-2})},{l:'Адмовіць',cls:'alt',fn:()=>'адмовіў'}]},
+ {n:'Начлег на хутары',x:'Хутаранка пускае абсушыцца і паспаць.',ch:[{l:'Заплаціць злотымі',sub:'−2 злотых, +3 сілы',need:()=>S.gold>=2&&S.hp<10,fn:()=>{S.gold-=2;return '−2 злотых, '+apply({hp:3})}},{l:'Заплаціць скурай',sub:'−1 скура, +3 сілы',need:()=>S.tr>=1&&S.hp<10,fn:()=>{S.tr--;return '−1 скура, '+apply({hp:3})}},{l:'Ісці далей',cls:'alt',fn:()=>'не застаўся'}]},
+ {n:'Чутка пра ўзнагароду',x:'За тваю галаву абяцана ўзнагарода. На савецкім баку стала застава.',spawn:'gpu'},
+ {n:'Схованка ў дупле',x:'У дупле старога дуба чыясьці схованка.',ch:[{l:'Забраць',sub:'+1к6 злотых',fn:()=>apply({gold:'d6'})}]},
+ {n:'Парваўся клунак',x:'Шлейка лопнула, тавар сыплецца ў гразь.',ch:[{l:'Выменяць вяроўку',sub:'−2 злотых',need:()=>S.gold>=2,fn:()=>apply({gold:-2})},{l:'Кінуць скуру',sub:'−1 скура',need:()=>S.tr>=1,fn:()=>apply({tr:-1})}]},
+ {n:'Кінутая лодка',x:'Ля берага гойдаецца чужая лодка. Наступная Іслач пройдзе без падзеі.',boat:1},
+ {n:'Аблава',x:'Палякі ўладкавалі аблаву. Па тваім следзе пайшоў раз’езд КОП.',spawn:'kop'},
+ {n:'Чорны Юзік',x:'Банда Чорнага Юзіка выйшла на бальшак.',spawn:'band'}];
 function nightCard(t){
  if(!S.deck.length)S.deck=shuffle([...CARDS.keys()]);
  const c=CARDS[S.deck.pop()];
  S.phase='event';draw();
- const head=`<p class="k">Колода ночи · ход ${S.turn}</p><div class="roll"><div class="die">${MOON}</div><div><h3>${c.n}</h3><p>${c.x}</p></div></div>`;
- const cont=m=>{log(`Ночь: ${c.n}${m?', '+m:''}.`);draw();if(S.hp<=0)return dead(c.n);const msg=`${c.n}${m?': '+m:''}.`;if(c.skip)return endTurn(msg);terrain(t,msg)};
+ const head=`<p class="k">Калода ночы · ход ${S.turn}</p><div class="roll"><div class="die">${MOON}</div><div><h3>${c.n}</h3><p>${c.x}</p></div></div>`;
+ const cont=m=>{log(`Ноч: ${c.n}${m?', '+m:''}.`);draw();if(S.hp<=0)return dead(c.n);const msg=`${c.n}${m?': '+m:''}.`;if(c.skip)return endTurn(msg);terrain(t,msg)};
  let b;
  if(c.ch)b=c.ch.map(x=>({l:x.l,sub:x.sub,cls:x.cls,dis:x.need&&!x.need(),fn:()=>x.fn==='sexot'?sexot(c):cont(x.fn())}));
- else b=[{l:'Дальше',fn:()=>{let m='';if(c.spawn)m=spawn(c.spawn)?`${BOSS[c.spawn].n} на карте`:'на карте нет места, обошлось';if(c.boat){S.boat=1;m='следующая Ислочь без события'}if(c.skip)m='событие местности пропущено';cont(m)}}];
- if(b.every(x=>x.dis))b.push({l:'Дальше',cls:'alt',fn:()=>cont('ничего не поделать')});
+ else b=[{l:'Далей',fn:()=>{let m='';if(c.spawn)m=spawn(c.spawn)?`${BOSS[c.spawn].n} на мапе`:'на мапе няма месца, абышлося';if(c.boat){S.boat=1;m='наступная Іслач без падзеі'}if(c.skip)m='падзея мясцовасці прапушчана';cont(m)}}];
+ if(b.every(x=>x.dis))b.push({l:'Далей',cls:'alt',fn:()=>cont('нічога не зробіш')});
  card(head,b);
 }
 async function sexot(c){
  const d=bfs(S.pos);const want=Math.max(0,DEND[S.pos]-2);
  const tg=HEX.map((_,i)=>i).filter(i=>DEND[i]==want&&d[i]<=2);
- busy=1;card(`<p class="k">${c.n}</p><div class="roll"><div class="die" id="die"></div><p>Короткая тропа…</p></div>`,[]);
+ busy=1;card(`<p class="k">${c.n}</p><div class="roll"><div class="die" id="die"></div><p>Кароткая сцежка…</p></div>`,[]);
  const r=await anim($('#die'));busy=0;
- let m=`выпало ${r}, `+(r<=3?'засада: '+apply({hp:-3}):'тропа чистая');
- if(S.hp<=0){log(`Ночь: Сексот, ${m}.`);return dead('Засада на короткой тропе')}
+ let m=`выпала ${r}, `+(r<=3?'засада: '+apply({hp:-3}):'сцежка чыстая');
+ if(S.hp<=0){log(`Ноч: Сексот, ${m}.`);return dead('Засада на кароткай сцежцы')}
  if(tg.length){S.pos=rnd(tg);S.path.push(S.pos)}
- log(`Ночь: Сексот, ${m}.`);draw();
+ log(`Ноч: Сексот, ${m}.`);draw();
  if(HEX[S.pos].t=='end')return finish();
  endTurn(`Сексот: ${m}.`);
 }
 function terrain(t,prev){
- if(t=='river'&&S.boat){S.boat=0;log('Брошенная лодка: Ислочь без события.');return endTurn([prev,'Лодка: Ислочь прошёл без события.'].filter(Boolean).join(' '))}
+ if(t=='river'&&S.boat){S.boat=0;log('Кінутая лодка: Іслач без падзеі.');return endTurn([prev,'Лодка: Іслач прайшоў без падзеі.'].filter(Boolean).join(' '))}
  runEvent(t,prev,0);
 }
 function drawThreats(){
  const nx=S.phase=='intro'?3:(Math.floor(S.turn/3)+1)*3;
- $('#threats').innerHTML=(S.bosses.length?S.bosses.map(b=>{const D=BOSS[b.k];return `<div class="th">${bossSvg(b.k)}<div><b>${D.n}</b> · ${T[HEX[b.pos].t].name}<br><span>${D.how} Встреча: ${D.meet}.</span></div></div>`}).join(''):'<p class="empty" style="display:block">Тропа пока чиста.</p>')
-  +`<p class="nx">Карта ночи на ходу ${nx}${S.boat?' · лодка: следующая Ислочь без события':''}</p>`;
+ $('#threats').innerHTML=(S.bosses.length?S.bosses.map(b=>{const D=BOSS[b.k];return `<div class="th">${bossSvg(b.k)}<div><b>${D.n}</b> · ${T[HEX[b.pos].t].name}<br><span>${D.how} Сустрэча: ${D.meet}.</span></div></div>`}).join(''):'<p class="empty" style="display:block">Сцежка пакуль чыстая.</p>')
+  +`<p class="nx">Карта ночы на ходзе ${nx}${S.boat?' · лодка: наступная Іслач без падзеі':''}</p>`;
 }
 
-/* ---------- пройденные маршруты ---------- */
+/* ---------- пройдзеныя маршруты ---------- */
 const TK=Object.keys(T);
 let ROUTES=[];
-try{ROUTES=JSON.parse(localStorage.getItem('rakov-routes')||'[]');if(!Array.isArray(ROUTES))ROUTES=[]}catch(e){ROUTES=[]}
+try{ROUTES=JSON.parse(localStorage.getItem('rakov-routes-be')||'[]');if(!Array.isArray(ROUTES))ROUTES=[]}catch(e){ROUTES=[]}
 let gameNo=ROUTES.reduce((m,r)=>Math.max(m,+r.no||0),0);
 function saveRoute(res,title){
  gameNo++;
  const d=new Date();
  ROUTES.unshift({no:gameNo,res,title,score:score(),turns:S.turn,gem:S.gem,tr:S.tr,gold:S.gold,
-  map:HEX.map(h=>TK.indexOf(h.t)),path:S.path.slice(),time:d.toLocaleDateString('ru-RU',{day:'numeric',month:'short'})+', '+d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})});
+  map:HEX.map(h=>TK.indexOf(h.t)),path:S.path.slice(),time:d.toLocaleDateString('be-BY',{day:'numeric',month:'short'})+', '+d.toLocaleTimeString('be-BY',{hour:'2-digit',minute:'2-digit'})});
  ROUTES=ROUTES.slice(0,30);
- try{localStorage.setItem('rakov-routes',JSON.stringify(ROUTES))}catch(e){}
+ try{localStorage.setItem('rakov-routes-be',JSON.stringify(ROUTES))}catch(e){}
  drawRoutes();
 }
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
@@ -479,7 +474,7 @@ function miniMap(r){
  const path=(r.path||[]).filter(i=>Number.isInteger(i)&&HEX[i]);
  const pts=path.map(i=>`${HEX[i].x.toFixed(0)},${HEX[i].y.toFixed(0)}`).join(' ');
  const last=HEX[path[path.length-1]]||HEX[HEX.length-1];
- return `<svg viewBox="0 0 ${VW.toFixed(0)} ${VH.toFixed(0)}" role="img" aria-label="Маршрут партии ${+r.no}">`
+ return `<svg viewBox="0 0 ${VW.toFixed(0)} ${VH.toFixed(0)}" role="img" aria-label="Маршрут партыі ${+r.no}">`
   +HEX.map((h,i)=>`<polygon transform="translate(${h.x.toFixed(0)},${h.y.toFixed(0)})" points="${HP}" fill="${(T[TK[r.map&&r.map[i]]]||T.field).c}" stroke="#3a2f22" stroke-width="2"/>`).join('')
   +`<polyline points="${pts}" fill="none" stroke="#7a1d17" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" opacity=".85"/>`
   +(r.res=='dead'?`<path transform="translate(${last.x.toFixed(0)},${last.y.toFixed(0)})" d="M-16 -16 L16 16 M16 -16 L-16 16" stroke="#fff" stroke-width="11" stroke-linecap="round"/><path transform="translate(${last.x.toFixed(0)},${last.y.toFixed(0)})" d="M-16 -16 L16 16 M16 -16 L-16 16" stroke="#b3241c" stroke-width="6" stroke-linecap="round"/>`
@@ -488,9 +483,9 @@ function miniMap(r){
 function drawRoutes(){
  $('#rc').textContent=ROUTES.length||'';
  const wins=ROUTES.filter(r=>r.res=='win').length,best=ROUTES.filter(r=>r.res!='dead').reduce((m,r)=>Math.max(m,+r.score||0),0);
- $('#rsum').innerHTML=ROUTES.length?`<span>Партий <b>${ROUTES.length}</b> · дошли с прибылью <b>${wins}</b> · лучший итог <b>${best}</b></span><button id="rclear" type="button">Очистить</button>`:'';
- $('#routes').innerHTML=ROUTES.length?ROUTES.map(r=>`<div class="rt">${miniMap(r)}<p><b class="${r.res=='dead'?'l':r.res=='win'?'w':'p'}">№${+r.no} · ${esc(r.title)}</b>${r.res=='dead'?'':`, ${+r.score} очков`}<br><span>${+r.turns} ходов · шёлк ${+r.gem}, кожа ${+r.tr}, злотые ${+r.gold} · ${esc(r.time)}</span></p></div>`).join('')
-  :'<p class="empty" style="display:block">Здесь появятся маршруты сыгранных партий: карта той ночи, пройденный путь и итог.</p>';
+ $('#rsum').innerHTML=ROUTES.length?`<span>Партый <b>${ROUTES.length}</b> · дайшлі з прыбыткам <b>${wins}</b> · найлепшы вынік <b>${best}</b></span><button id="rclear" type="button">Ачысціць</button>`:'';
+ $('#routes').innerHTML=ROUTES.length?ROUTES.map(r=>`<div class="rt">${miniMap(r)}<p><b class="${r.res=='dead'?'l':r.res=='win'?'w':'p'}">№${+r.no} · ${esc(r.title)}</b>${r.res=='dead'?'':`, ${+r.score} ачкоў`}<br><span>${+r.turns} хадоў · шоўк ${+r.gem}, скура ${+r.tr}, злотыя ${+r.gold} · ${esc(r.time)}</span></p></div>`).join('')
+  :'<p class="empty" style="display:block">Тут з’явяцца маршруты згуляных партый: мапа той ночы, пройдзены шлях і вынік.</p>';
 }
 function tab(which){
  for(const [t,p] of [['#t-now','#p-now'],['#t-routes','#p-routes'],['#t-rules','#p-rules']]){const on=t==('#t-'+which);$(t).setAttribute('aria-selected',on);$(p).hidden=!on}
@@ -499,14 +494,14 @@ $('#t-now').addEventListener('click',()=>tab('now'));
 $('#t-routes').addEventListener('click',()=>tab('routes'));
 $('#t-rules').addEventListener('click',()=>tab('rules'));
 $('.tabs').addEventListener('keydown',e=>{if(e.key!='ArrowRight'&&e.key!='ArrowLeft')return;const L=['now','routes','rules'];const c=L.findIndex(n=>$('#t-'+n).getAttribute('aria-selected')=='true');const n=L[(c+(e.key=='ArrowRight'?1:2))%3];tab(n);$('#t-'+n).focus()});
-$('#rsum').addEventListener('click',e=>{if(e.target.id=='rclear'){ROUTES=[];try{localStorage.removeItem('rakov-routes')}catch(e){}drawRoutes()}});
+$('#rsum').addEventListener('click',e=>{if(e.target.id=='rclear'){ROUTES=[];try{localStorage.removeItem('rakov-routes-be')}catch(e){}drawRoutes()}});
 drawRoutes();
 
-const BANDS=[['field',[[[1,2,3],'Конный разъезд','−3 сил ИЛИ −1 кожа'],[[4,5,6],'Брошенный воз','+1 кожа']]],
- ['forest',[[[1,2],'Волки','−2 сил'],[[3,4],'Лесные хлопцы','−1 злотый и бросай ещё'],[[5,6],'Знакомый лесник','+1 сила ИЛИ +1к6 злотых']]],
- ['river',[[[1],'','−1 отрез шёлка'],[[2],'','−1 кожа'],[[3],'','−1 злотый и бросай ещё'],[[4],'Ледяная вода','−1 сила и бросай ещё'],[[5,6],'Рыбаки','+2 сил ИЛИ +2 злотых']]],
- ['road',[[[1,2],'Налётчики','−2 сил ИЛИ −1 кожа'],[[3,4],'Объездчик','−1к6 злотых'],[[5,6],'Корчма:','за 5 злотых проводник, чтобы пропустить одно событие, и/или +1 сила за каждые 2 злотых']]],
- ['swamp',[[[1],'Застава','−1к6 сил ИЛИ −1 отрез шёлка'],[[2],'Трясина','−3 сил ИЛИ −1 кожа'],[[3],'Провал гати','−2 сил и бросай ещё'],[[4],'Схрон','+1 кожа'],[[5],'Тюк у часовни','+1 отрез шёлка'],[[6],'Тайная гать:','брось 1к6 и перейди на Болото с этим номером']]]];
+const BANDS=[['field',[[[1,2,3],'Конны раз’езд','−3 сілы АБО −1 скура'],[[4,5,6],'Кінуты воз','+1 скура']]],
+ ['forest',[[[1,2],'Ваўкі','−2 сілы'],[[3,4],'Лясныя хлопцы','−1 злоты і кідай яшчэ'],[[5,6],'Знаёмы ляснік','+1 сіла АБО +1к6 злотых']]],
+ ['river',[[[1],'','−1 адрэз шоўку'],[[2],'','−1 скура'],[[3],'','−1 злоты і кідай яшчэ'],[[4],'Ледзяная вада','−1 сіла і кідай яшчэ'],[[5,6],'Рыбакі','+2 сілы АБО +2 злотыя']]],
+ ['road',[[[1,2],'Налётчыкі','−2 сілы АБО −1 скура'],[[3,4],'Аб’ездчык','−1к6 злотых'],[[5,6],'Карчма:','за 5 злотых праваднік, каб прапусціць адну падзею, і/або +1 сіла за кожныя 2 злотыя']]],
+ ['swamp',[[[1],'Застава','−1к6 сіл АБО −1 адрэз шоўку'],[[2],'Дрыгва','−3 сілы АБО −1 скура'],[[3],'Правал гаці','−2 сілы і кідай яшчэ'],[[4],'Схоў','+1 скура'],[[5],'Клунак ля капліцы','+1 адрэз шоўку'],[[6],'Тайная гаць:','кінь 1к6 і перайдзі на Балота з гэтым нумарам']]]];
 const mini=n=>`<span class="mini">${n.map(face).join('')}</span>`;
 $('#bands').innerHTML=BANDS.map(([t,evs])=>`<div class="band" style="background:${T[t].c}"><b class="t">${T[t].name}</b> ${evs.map(([n,a,b])=>`${mini(n)}${a?`<b>${a}</b> `:''}${b}`).join(' ')}</div>`).join('');
 newGame();
