@@ -20,8 +20,8 @@ NAMES = [['start', 'end', 'road1', 'road2', 'road3', 'road4'],
          ['forest1', 'forest2', 'forest3', 'forest4', 'forest5', 'field1'],
          ['field2', 'field3', 'field4', 'field5', 'river1', 'river2'],
          ['river3', 'river4', 'river5', 'swamp1', 'swamp2', 'swamp3']]
-FIGURES = {'hero': ('hero', 140), 'gpu': ('boss_gpu', 200), 'kop': ('boss_kop', 200),
-           'band': ('boss_band', 200), 'wolves': ('boss_wolves', 220)}
+FIGURES = {'hero': ('hero', 130), 'gpu': ('boss_gpu', 150), 'kop': ('boss_kop', 150),
+           'band': ('boss_band', 150), 'wolves': ('boss_wolves', 150)}
 
 
 def runs(profile, threshold=3):
@@ -48,7 +48,7 @@ def cut_tiles():
             t = im.crop((x0, y0, x1 + 1, y1 + 1)).resize((240, 208), Image.LANCZOS)
             bg = Image.new('RGB', t.size, (60, 48, 30))
             bg.paste(t, mask=t.split()[3])
-            bg.save(OUT / f'{NAMES[ri][ci]}.jpg', quality=85)
+            bg.save(OUT / f'{NAMES[ri][ci]}.avif', quality=50)
 
 
 def cut_figures():
@@ -60,7 +60,7 @@ def cut_figures():
         ys, xs = np.where(np.asarray(im)[:, :, 3] > 20)
         im = im.crop((xs.min(), ys.min(), xs.max() + 1, ys.max() + 1))
         im = im.resize((width, round(width * im.height / im.width)), Image.LANCZOS)
-        im.save(OUT / f'{dst}.webp', quality=90)
+        im.save(OUT / f'{dst}.webp', quality=82, method=6)
 
 
 if __name__ == '__main__':
