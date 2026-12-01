@@ -1,0 +1,29 @@
+name: Релиз
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Собрать архив игры
+        run: |
+          NAME=rakovskaya-tropa-${GITHUB_REF_NAME}
+          mkdir "$NAME"
+          cp -r index.html tiles README.md LICENSE "$NAME"/
+          zip -r "$NAME.zip" "$NAME"
+      - name: Вырезать заметки версии из CHANGELOG
+        run: |
+          VER=${GITHUB_REF_NAME#v}
+          awk -v v="$VER" '$0 ~ "^## \\[" v "\\]" {f=1; next} /^## \[/ {f=0} f' CHANGELOG.md > notes.md
+          [ -s notes.md ] || echo "Релиз ${GITHUB_REF_NAME}" > notes.md
+      - uses: softprops/action-gh-release@v3
+        with:
+          body_path: notes.md
+          files: rakovskaya-tropa-${{ github.ref_name }}.zip

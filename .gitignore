@@ -1,0 +1,17 @@
+# Исходники арта: большие PNG, нарезка в tiles/ делается tools/cut_art.py
+art-src/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Сборка релиза и Pages
+_site/
+*.zip
+
+# Системное
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

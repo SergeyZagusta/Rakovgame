@@ -1,0 +1,23 @@
+name: Тесты
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  ui:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Установить Playwright
+        run: |
+          pip install -r tools/requirements.txt
+          playwright install --with-deps chromium
+      - name: Прокликать 30 партий
+        run: python tools/ui_test.py --games 30
+      - name: Симулятор баланса (короткий прогон)
+        run: python tools/sim/analyze.py --games 2000
