@@ -16,7 +16,7 @@ jobs:
         run: |
           NAME=rakovskaya-tropa-${GITHUB_REF_NAME}
           mkdir "$NAME"
-          cp -r index.html tiles README.md LICENSE "$NAME"/
+          cp -r index.html be tiles README.md LICENSE "$NAME"/
           zip -r "$NAME.zip" "$NAME"
       - name: Вырезать заметки версии из CHANGELOG
         run: |

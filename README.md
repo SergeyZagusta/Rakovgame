@@ -4,7 +4,9 @@
 
 ![Партия в разгаре](docs/screenshot.jpg)
 
-*A solo browser roll-and-move game about 1920s smugglers crossing the Polish–Soviet border from Rakov to Minsk. Russian-language UI.*
+*A solo browser roll-and-move game about 1920s smugglers crossing the Polish–Soviet border from Rakov to Minsk. Russian and Belarusian UI.*
+
+Беларуская версія — **«Трапа перамытніка»**: [`be/`](be/index.html), на GitHub Pages — `…/Rakovgame/be/`.
 
 ## Как играть
 
@@ -23,6 +25,7 @@
 
 ```
 index.html          вся игра: разметка, стили, логика (без сборки и зависимостей)
+be/index.html       беларуская версія «Трапа перамытніка» (тайлы берёт из ../tiles/)
 tiles/              тайлы местности (jpg) и фигурки героя и боссов (webp)
 docs/               скриншот для README
 tools/
